@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spatial Experience Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="experience-home">
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Spatial Experience Prototype home">
+        <span class="brand-mark"></span>
+        Spatial Prototype
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#lobby">Lobby</a>
+        <a href="#space">Space</a>
+        <a href="tryon.html">Try-On</a>
+      </nav>
+      <button class="icon-button" id="calmMode" type="button" aria-label="Toggle calm mode" title="Calm mode">
+        <span class="icon-dot"></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="entry section" id="lobby">
+        <div class="entry-copy reveal">
+          <p class="eyebrow">Spatial Entry</p>
+          <h1>공간이 켜지는 순간.</h1>
+          <p>
+            제품을 설명하는 페이지가 아니라, 현실 위에 인터페이스가 천천히 나타나는 짧은 체험입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action portal-link" href="tryon.html">Wear in Camera</a>
+            <button class="secondary-action" id="enterSpace" type="button">Open Spatial Room</button>
+          </div>
+        </div>
+
+        <div class="entry-stage" aria-label="Spatial entry portal">
+          <div class="portal-field" id="portalField">
+            <div class="device-scene" id="deviceScene">
+              <div class="device-orbit orbit-one"></div>
+              <div class="device-orbit orbit-two"></div>
+              <img class="product-photo" id="visionDevice" src="assets/re-cutout.png" alt="Apple Vision Pro style headset" />
+            </div>
+            <div class="entry-reticle" aria-hidden="true"></div>
+            <div class="floating-command command-one">ALIGN FACE</div>
+            <div class="floating-command command-two">DEPTH READY</div>
+            <div class="floating-command command-three">ROOM MAPPED</div>
+          </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <section class="section live-space" id="space">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Spatial Room</p>
+          <h2>읽는 대신, 만지고 움직이는 공간.</h2>
+        </div>
+        <div class="spatial-room reveal" id="spatialRoom">
+          <button class="app-tile music" type="button" data-mood="music">
+            <span>Music</span>
+          </button>
+          <button class="app-tile photos" type="button" data-mood="photos">
+            <span>Photos</span>
+          </button>
+          <button class="app-tile safari" type="button" data-mood="safari">
+            <span>Safari</span>
+          </button>
+          <button class="app-tile notes" type="button" data-mood="notes">
+            <span>Notes</span>
+          </button>
+          <button class="app-tile facetime" type="button" data-mood="facetime">
+            <span>FaceTime</span>
+          </button>
+          <button class="app-tile calendar" type="button" data-mood="calendar">
+            <span>Calendar</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section immersion-gate">
+        <div class="immersive-shell reveal">
+          <canvas id="immersiveCanvas" width="1200" height="680" aria-label="Immersive spatial environment"></canvas>
+          <div class="mode-strip">
+            <button class="mode active" type="button" data-env="living">Living</button>
+            <button class="mode" type="button" data-env="studio">Studio</button>
+            <button class="mode" type="button" data-env="space">Space</button>
+            <button class="mode" type="button" data-env="water">Water</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

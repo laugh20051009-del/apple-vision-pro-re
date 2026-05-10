@@ -1,0 +1,278 @@
+APPLE VR EXPERIENCE WEBSITE
+
+CODEX 사이트 제작 가이드
+
+애플의 디자인 철학을 기반으로 한 미래형 VR/AR 체험 웹사이트 제작. 단순
+제품 소개가 아니라 “현실 공간과 연결되는 경험” 중심의 인터랙션 구현.
+
+전체 분위기는 Apple Vision Pro 스타일을 참고하되, 더 실험적이고
+인터랙티브한 방향으로 제작.
+
+전체 디자인 방향
+
+핵심 키워드
+
+-   Spatial Computing
+-   Minimal Interface
+-   White Space
+-   Glassmorphism
+-   Soft Motion
+-   Reality + Virtual Blend
+-   Depth
+-   Ambient Light
+-   Cinematic Interaction
+
+비주얼 스타일 가이드
+
+메인 컬러
+
+-   White (#ffffff)
+-   Soft Gray (#f5f5f7)
+-   Point Blue / Violet Gradient
+-   Black Text
+
+분위기
+
+-   미래적이지만 과하지 않음
+-   SF보다 Apple 광고 느낌
+-   부드럽고 조용한 인터랙션
+-   공기감 있는 UI
+
+전체 사이트 구조
+
+SECTION 01 — HERO
+
+목표
+
+사이트 첫 진입부터 “공간형 인터페이스” 느낌 전달.
+
+구성
+
+-   흰 배경
+-   중앙에 VR 기기 3D 모델
+-   마우스 움직임 따라 아주 미세하게 회전
+-   배경에는 은은한 블루/퍼플 글로우
+
+인터랙션
+
+-   페이지 진입 시 제품이 천천히 조립되며 등장
+-   유리 재질 reflections 적용
+-   스크롤 시 카메라가 제품 가까이 이동
+
+텍스트
+
+짧고 강한 카피 사용.
+
+예시: - “See Beyond Reality.” - “Your Space Becomes Interface.” -
+“Designed for Spatial Experience.”
+
+SECTION 02 — CAMERA TRY-ON EXPERIENCE
+
+핵심 기능
+
+사용자 웹캠 연결 후 VR 기기 착용 모습 실시간 확인.
+
+기능 설명
+
+1. 카메라 권한 요청
+
+-   웹캠 활성화
+-   현실 영상 표시
+
+2. 얼굴 인식
+
+-   얼굴 위치 추적
+-   머리 각도 tracking
+-   제품이 얼굴 위치에 자연스럽게 따라감
+
+3. 컬러 선택
+
+컬러 버튼 클릭 시: - Silver - Space Black - Blue - Pink - Green
+
+VR 기기 색상 변경.
+
+연출 포인트
+
+-   제품은 현실 얼굴 위에 자연스럽게 합성
+-   너무 AR 앱처럼 기술적이지 않게
+-   Apple 광고처럼 깔끔한 느낌 유지
+
+추가 인터랙션
+
+사용자가 고개를 움직이면: - UI 패널이 공간감 있게 반응 - 빛 반사 변화 -
+제품 glass reflection 변화
+
+SECTION 03 — FACE ALIGN ENTRY
+
+컨셉
+
+“기기를 착용한다”가 아니라 “공간에 접속한다” 느낌.
+
+기능 설명
+
+사용자가 얼굴을 중앙 프레임에 맞추면: - 스캔 애니메이션 실행 - UI 라인
+등장 - 얼굴 분석 HUD 표시
+
+이후: 현실 화면이 점점 블러 처리되며 가상 공간으로 전환.
+
+전환 연출
+
+단계 1
+
+현실 카메라 화면
+
+단계 2
+
+공간 distortion 발생
+
+단계 3
+
+벽이 갈라지는 듯한 효과
+
+단계 4
+
+3D 공간 진입
+
+중요
+
+게임처럼 만들지 말 것.
+
+Apple 스타일의: - 조용한 - 미니멀한 - 시네마틱한 느낌 유지.
+
+SECTION 04 — AR APPLE SPACE
+
+핵심 기능
+
+현실 공간 위에 Apple 스타일 앱 UI를 띄움.
+
+AR 공간 구성
+
+카메라 현실 영상 위에: - Apple Music - Photos - Safari - Notes -
+FaceTime - Calendar
+
+등의 floating UI 표시.
+
+인터랙션
+
+앱 드래그 가능
+
+사용자가: - 앱 위치 이동 - 크기 조절 - 회전 가능
+
+공간 반응
+
+앱들이 공간 깊이감을 가짐.
+
+예: - 가까운 앱은 크게 - 먼 앱은 흐리게
+
+추가 연출
+
+사용자가 손을 흔들면
+
+앱들이 퍼짐.
+
+화면 중앙 응시 시
+
+선택 애니메이션 실행.
+
+특정 앱 클릭 시
+
+공간 전체 분위기 변화.
+
+예: - Music → 조명 반응 - Photos → 벽 전체 갤러리화 - Meditation App →
+공간 조도 감소
+
+SECTION 05 — IMMERSIVE MODE
+
+컨셉
+
+사용자의 현실 공간 자체를 새로운 환경으로 변환.
+
+예시 공간
+
+-   미래형 거실
+-   은은한 조명의 스튜디오
+-   우주 공간
+-   물 위 공간
+-   무한 화이트 룸
+
+인터랙션
+
+-   WASD 이동 가능
+-   마우스로 시점 회전
+-   공간 안에서 제품 체험 가능
+
+모션 스타일
+
+애니메이션 특징
+
+-   빠르지 않음
+-   easing 강하게 사용
+-   float 느낌
+-   inertia motion
+-   fade + blur 기반
+
+금지 사항
+
+-   과한 네온
+-   게임 UI 느낌
+-   사이버펑크 스타일
+-   복잡한 버튼 구조
+-   지나치게 화려한 파티클
+
+기술 스택 가이드
+
+기본
+
+-   HTML
+-   CSS
+-   JavaScript
+
+추천 라이브러리
+
+3D
+
+-   Three.js
+
+애니메이션
+
+-   GSAP
+
+얼굴 인식
+
+-   MediaPipe FaceMesh
+
+AR 느낌 구현
+
+-   WebXR 또는
+-   camera texture mapping
+
+구현 우선순위
+
+1순위
+
+-   3D 제품
+-   스크롤 인터랙션
+-   웹캠 연결
+-   얼굴 tracking
+
+2순위
+
+-   AR 앱 배치
+-   공간 전환
+-   shader distortion
+
+3순위
+
+-   immersive 공간
+-   손 제스처
+-   spatial UI interaction
+
+최종 목표
+
+이 사이트는: “VR 제품 소개 사이트”가 아니라
+
+현실과 디지털 공간이 연결되는 Apple 스타일의 Spatial Experience
+Prototype처럼 보여야 함.
+
+사용자가 단순히 보는 것이 아니라: - 착용하고 - 진입하고 - 공간을
+경험하는 흐름으로 제작.
