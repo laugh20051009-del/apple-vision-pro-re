@@ -217,6 +217,7 @@ h2 {
   border: 1px solid transparent;
   border-radius: 999px;
   font-weight: 650;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -225,6 +226,10 @@ h2 {
   color: white;
   background: #0a0a0c;
   box-shadow: 0 16px 34px rgba(10, 10, 12, 0.18);
+}
+
+.wear-button {
+  background: #1f6feb;
 }
 
 .secondary-action {

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050608" />
+    <title>360 VR Room</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="loader" class="loader" aria-live="polite">
+      <div class="loader__mark"></div>
+      <div class="loader__text">Loading space</div>
+    </div>
+    <div id="transitionVeil" class="transition-veil" aria-hidden="true"></div>
+    <div id="dragGhost" class="drag-ghost" aria-hidden="true">
+      <img id="dragGhostImage" src="assets/calendar.png" alt="" draggable="false" />
+    </div>
+
+    <section id="deviceMode" class="device-mode" aria-hidden="true">
+      <div class="device-mode__bar">
+        <div>
+          <p class="eyebrow">VR Device View</p>
+          <h2 id="deviceTitle">Living Room</h2>
+        </div>
+        <button id="exitDeviceMode" class="mode-button" type="button">Exit</button>
+      </div>
+    </section>
+
+    <main class="experience-shell">
+      <section class="topbar" aria-label="Experience controls">
+        <div class="topbar__title">
+          <p class="eyebrow">360 VR Space</p>
+          <h1 id="spaceTitle">Living Room</h1>
+          <p class="control-hint">Drag to look / WASD to move</p>
+        </div>
+        <div class="topbar__actions">
+          <a class="mode-button" href="vr-stereo.html">Stereo VR</a>
+          <button id="toggleDeviceMode" class="mode-button" type="button">VR Mode</button>
+          <button id="resetView" class="icon-button" type="button" aria-label="Reset view">
+            <span aria-hidden="true">R</span>
+          </button>
+        </div>
+      </section>
+
+      <aside id="infoPanel" class="info-panel" aria-live="polite" aria-hidden="true">
+        <button id="closePanel" class="panel-close" type="button" aria-label="Close information panel">x</button>
+        <p id="panelKicker" class="panel-kicker">Hotspot</p>
+        <h2 id="panelTitle"></h2>
+        <p id="panelBody"></p>
+      </aside>
+
+      <section class="tool-dock" aria-label="Placement tools">
+        <button
+          id="calendarTool"
+          class="tool-button"
+          type="button"
+          data-tool="calendar"
+          aria-pressed="false"
+        >
+          <img src="assets/calendar.png" alt="" draggable="false" />
+          <span>Drag Calendar</span>
+        </button>
+        <button
+          id="clockTool"
+          class="tool-button"
+          type="button"
+          data-tool="clock"
+          aria-pressed="false"
+        >
+          <img src="assets/clock.png" alt="" draggable="false" />
+          <span>Drag Clock</span>
+        </button>
+        <button id="clearPlaced" class="tool-button tool-button--text" type="button">Clear</button>
+      </section>
+    </main>
+
+    <a-scene
+      renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true; highRefreshRate: true"
+      background="color: #050608"
+      vr-mode-ui="enabled: true"
+      webxr="optionalFeatures: local-floor, bounded-floor, hand-tracking"
+      device-orientation-permission-ui="enabled: true"
+      loading-screen="enabled: false"
+      cursor="rayOrigin: mouse"
+      raycaster="objects: .clickable; far: 18"
+      screen-hotspot-picker
+    >
+      <a-assets timeout="20000">
+        <img id="panorama" src="assets/panorama.png" crossorigin="anonymous" />
+        <img id="room1Panorama" src="assets/room1.png" crossorigin="anonymous" />
+        <img id="calendarImage" src="assets/calendar.png" crossorigin="anonymous" />
+        <img id="clockImage" src="assets/clock.png" crossorigin="anonymous" />
+      </a-assets>
+
+      <a-sky id="roomSky" src="#panorama" radius="30" rotation="0 -88 0"></a-sky>
+
+      <a-entity light="type: ambient; intensity: 1.15; color: #f5f7ff"></a-entity>
+      <a-entity light="type: directional; intensity: 0.55; color: #ffffff" position="-1.5 4 2"></a-entity>
+
+      <a-entity id="rig" position="0 1.6 0" smooth-move="speed: 2.1; damping: 0.9; radius: 2.6">
+        <a-camera
+          id="camera"
+          look-controls="pointerLockEnabled: false; reverseMouseDrag: false; touchEnabled: true; magicWindowTrackingEnabled: true"
+          wasd-controls="enabled: false"
+          near="0.005"
+          fov="78"
+        >
+          <a-cursor
+            class="vr-cursor"
+            fuse="true"
+            fuse-timeout="850"
+            geometry="primitive: ring; radiusInner: 0.006; radiusOuter: 0.011"
+            material="color: #ffffff; shader: flat; opacity: 0.75"
+            position="0 0 -1"
+            raycaster="objects: .clickable; far: 18"
+          ></a-cursor>
+        </a-camera>
+      </a-entity>
+
+      <a-entity id="placedLayer"></a-entity>
+
+      <a-entity
+        class="hotspot clickable"
+        data-room="living"
+        position="-2.75 1.45 -4.2"
+        hotspot="key: lounge"
+        face-camera
+      >
+        <a-circle class="clickable" radius="0.105" material="color: #ffffff; opacity: 0.88; shader: flat"></a-circle>
+        <a-ring class="clickable" radius-inner="0.135" radius-outer="0.148" material="color: #ffffff; opacity: 0.42; shader: flat"></a-ring>
+      </a-entity>
+
+      <a-entity
+        class="hotspot clickable"
+        data-room="living"
+        position="3.15 1.75 -3.3"
+        hotspot="key: lighting"
+        face-camera
+      >
+        <a-circle class="clickable" radius="0.105" material="color: #ffffff; opacity: 0.88; shader: flat"></a-circle>
+        <a-ring class="clickable" radius-inner="0.135" radius-outer="0.148" material="color: #ffffff; opacity: 0.42; shader: flat"></a-ring>
+      </a-entity>
+
+      <a-entity
+        class="hotspot clickable"
+        data-room="living"
+        position="0.2 1.2 4.5"
+        hotspot="key: materials"
+        face-camera
+      >
+        <a-circle class="clickable" radius="0.105" material="color: #ffffff; opacity: 0.88; shader: flat"></a-circle>
+        <a-ring class="clickable" radius-inner="0.135" radius-outer="0.148" material="color: #ffffff; opacity: 0.42; shader: flat"></a-ring>
+      </a-entity>
+
+      <a-entity
+        class="hotspot clickable"
+        data-room="living"
+        position="4.3 1.35 -2.05"
+        hotspot="key: enterRoom1"
+        face-camera
+      >
+        <a-circle class="clickable" radius="0.13" material="color: #ffffff; opacity: 0.92; shader: flat"></a-circle>
+        <a-ring class="clickable" radius-inner="0.17" radius-outer="0.185" material="color: #ffffff; opacity: 0.48; shader: flat"></a-ring>
+      </a-entity>
+
+      <a-entity
+        class="hotspot clickable"
+        data-room="room1"
+        position="1.35 1.4 4.75"
+        hotspot="key: backLiving"
+        face-camera
+        visible="false"
+      >
+        <a-circle class="clickable" radius="0.13" material="color: #ffffff; opacity: 0.92; shader: flat"></a-circle>
+        <a-ring class="clickable" radius-inner="0.17" radius-outer="0.185" material="color: #ffffff; opacity: 0.48; shader: flat"></a-ring>
+      </a-entity>
+
+      <a-entity
+        laser-controls="hand: right"
+        raycaster="objects: .clickable; far: 18"
+        line="color: #ffffff; opacity: 0.45"
+      ></a-entity>
+      <a-entity
+        laser-controls="hand: left"
+        raycaster="objects: .clickable; far: 18"
+        line="color: #ffffff; opacity: 0.35"
+      ></a-entity>
+    </a-scene>
+  </body>
+</html>
